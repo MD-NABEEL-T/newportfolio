@@ -43,10 +43,10 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-[#0b0d10] text-[#f3f2ee]">
+      <div className="relative min-h-screen overflow-x-clip bg-[#f4f1ea] text-[#141619]">
         <div
           aria-hidden="true"
-          className="bg-architectural-grid pointer-events-none fixed inset-0 -z-20 opacity-50 [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_80%)]"
+          className="bg-architectural-grid pointer-events-none fixed inset-0 -z-20 opacity-70 [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_80%)]"
         />
 
         <Navbar />

@@ -4,13 +4,13 @@ import {
   Code2,
   Copy,
   FileDown,
-  Github,
   Linkedin,
   Mail,
+  MessageCircle,
   Phone,
-  Send,
 } from "lucide-react";
 import ToolbarExpandable from "@/components/motion-primitives/toolbar-expandable";
+import { AnimatedGitHubIcon } from "@/components/ui/AnimatedIcons";
 import SectionHeader from "@/components/ui/SectionHeader";
 import { PROFILE } from "@/data/portfolioData";
 
@@ -33,28 +33,28 @@ export default function ContactAndFooter() {
       label: "Email",
       title: <Mail className="h-4 w-4" />,
       content: (
-        <div className="space-y-3">
-          <p className="font-mono text-[11px] text-[#98a0ac] uppercase">
-            Direct Email
+        <div className="space-y-2.5">
+          <p className="font-mono text-[10px] text-[#5a6270] uppercase">
+            Email
           </p>
-          <p className="truncate font-mono text-xs text-[#f3f2ee]">
+          <p className="truncate font-mono text-xs text-[#141619]">
             {PROFILE.email}
           </p>
           <div className="flex gap-2">
             <a
               href={`mailto:${PROFILE.email}`}
-              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#4db6ac] px-3 py-2 text-xs font-semibold text-[#0b0d10]"
+              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#17594a] px-3 py-2 text-xs font-semibold text-white"
             >
-              <Send className="h-3.5 w-3.5" />
-              Mail
+              <Mail className="h-3.5 w-3.5" />
+              Email
             </a>
             <button
               type="button"
               onClick={() => copyText(PROFILE.email, "tb-email")}
-              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/15 bg-[#0b0d10] px-3 py-2 text-xs font-semibold text-[#f3f2ee]"
+              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#141619]/15 bg-[#f4f1ea] px-3 py-2 text-xs font-semibold text-[#141619]"
             >
               {copied === "tb-email" ? (
-                <Check className="h-3.5 w-3.5 text-[#4db6ac]" />
+                <Check className="h-3.5 w-3.5 text-[#17594a]" />
               ) : (
                 <Copy className="h-3.5 w-3.5" />
               )}
@@ -66,30 +66,33 @@ export default function ContactAndFooter() {
     },
     {
       id: "phone",
-      label: "Phone",
-      title: <Phone className="h-4 w-4" />,
+      label: "WhatsApp",
+      title: <MessageCircle className="h-4 w-4" />,
       content: (
-        <div className="space-y-3">
-          <p className="font-mono text-[11px] text-[#98a0ac] uppercase">
-            Phone
+        <div className="space-y-2.5">
+          <p className="font-mono text-[10px] text-[#5a6270] uppercase">
+            WhatsApp &amp; Phone
           </p>
-          <p className="font-mono text-sm text-[#f3f2ee]">
+          <p className="font-mono text-sm text-[#141619]">
             {PROFILE.phoneDisplay}
           </p>
           <div className="flex gap-2">
             <a
-              href={`tel:${PROFILE.phone}`}
-              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#d6b284] px-3 py-2 text-xs font-semibold text-[#0b0d10]"
+              href={PROFILE.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#17594a] px-3 py-2 text-xs font-semibold text-white"
             >
-              Call
+              <MessageCircle className="h-3.5 w-3.5" />
+              WhatsApp
             </a>
             <button
               type="button"
               onClick={() => copyText(PROFILE.phone, "tb-phone")}
-              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/15 bg-[#0b0d10] px-3 py-2 text-xs font-semibold text-[#f3f2ee]"
+              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#141619]/15 bg-[#f4f1ea] px-3 py-2 text-xs font-semibold text-[#141619]"
             >
               {copied === "tb-phone" ? (
-                <Check className="h-3.5 w-3.5 text-[#4db6ac]" />
+                <Check className="h-3.5 w-3.5 text-[#17594a]" />
               ) : (
                 <Copy className="h-3.5 w-3.5" />
               )}
@@ -102,38 +105,38 @@ export default function ContactAndFooter() {
     {
       id: "links",
       label: "Links",
-      title: <Github className="h-4 w-4" />,
+      title: <AnimatedGitHubIcon className="h-4 w-4" />,
       content: (
         <div className="space-y-2">
-          <p className="font-mono text-[11px] text-[#98a0ac] uppercase">
+          <p className="font-mono text-[10px] text-[#5a6270] uppercase">
             Profiles
           </p>
           <a
             href={PROFILE.socials.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-between rounded-lg border border-white/10 bg-[#0b0d10] px-3 py-2 text-xs text-[#f3f2ee] hover:border-[#4db6ac]/40"
+            className="flex items-center justify-between rounded-lg border border-[#141619]/10 bg-[#f4f1ea] px-3 py-2 text-xs text-[#141619] hover:border-[#17594a]"
           >
             <span>GitHub</span>
-            <span className="font-mono text-[#98a0ac]">@MD-NABEEL-T</span>
+            <span className="font-mono text-[#5a6270]">@MD-NABEEL-T</span>
           </a>
           <a
             href={PROFILE.socials.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-between rounded-lg border border-white/10 bg-[#0b0d10] px-3 py-2 text-xs text-[#f3f2ee] hover:border-[#4db6ac]/40"
+            className="flex items-center justify-between rounded-lg border border-[#141619]/10 bg-[#f4f1ea] px-3 py-2 text-xs text-[#141619] hover:border-[#17594a]"
           >
             <span>LinkedIn</span>
-            <span className="font-mono text-[#98a0ac]">mohammed-nabeel-t</span>
+            <span className="font-mono text-[#5a6270]">mohammed-nabeel-t</span>
           </a>
           <a
             href={PROFILE.socials.leetcode}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-between rounded-lg border border-white/10 bg-[#0b0d10] px-3 py-2 text-xs text-[#f3f2ee] hover:border-[#d6b284]/40"
+            className="flex items-center justify-between rounded-lg border border-[#141619]/10 bg-[#f4f1ea] px-3 py-2 text-xs text-[#141619] hover:border-[#b85d3b]"
           >
             <span>LeetCode</span>
-            <span className="font-mono text-[#98a0ac]">mdnabeelt</span>
+            <span className="font-mono text-[#5a6270]">mdnabeelt</span>
           </a>
         </div>
       ),
@@ -143,14 +146,14 @@ export default function ContactAndFooter() {
       label: "Resume",
       title: <FileDown className="h-4 w-4" />,
       content: (
-        <div className="space-y-3">
-          <p className="font-mono text-[11px] text-[#98a0ac] uppercase">
+        <div className="space-y-2.5">
+          <p className="font-mono text-[10px] text-[#5a6270] uppercase">
             Resume PDF
           </p>
           <a
             href={PROFILE.resumeUrl}
             download="Mohammed-Nabeel-T-Resume.pdf"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#4db6ac] px-3 py-2.5 text-xs font-semibold text-[#0b0d10]"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#17594a] px-3 py-2.5 text-xs font-semibold text-white"
           >
             <FileDown className="h-4 w-4" />
             Download PDF
@@ -164,48 +167,50 @@ export default function ContactAndFooter() {
     <>
       <section
         id="contact"
-        className="border-t border-white/[0.06] py-20 sm:py-28"
+        className="border-t border-[#141619]/8 py-16 sm:py-24"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHeader
             eyebrow="Contact"
             title="Get In Touch"
-            subtitle="Looking for backend and full-stack developer roles in Bangalore, across India, or internationally."
+            subtitle="Open to backend and full-stack roles in Bangalore, across India, or internationally."
           />
 
-          <div className="rounded-3xl border border-white/10 bg-[#12151b] p-6 sm:p-10">
+          <div className="rounded-3xl border border-[#141619]/10 bg-white p-5 shadow-sm sm:p-10">
             <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
-              <div className="lg:col-span-7">
-                <h3 className="font-display text-2xl font-bold text-[#f3f2ee] sm:text-3xl">
+              <div className="min-w-0 lg:col-span-7">
+                <h3 className="font-display text-2xl font-bold text-[#141619] sm:text-3xl">
                   Let&apos;s talk engineering, roles, or builds.
                 </h3>
-                <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#98a0ac] sm:text-base">
-                  No contact forms — reach out directly via email or phone, or
-                  grab my resume PDF below.
+                <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-[#5a6270] sm:text-base">
+                  Message me directly on WhatsApp, copy my email, or download my
+                  resume PDF.
                 </p>
 
                 <div className="mt-6 flex flex-wrap gap-3">
                   <a
-                    href={`mailto:${PROFILE.email}`}
-                    className="inline-flex items-center gap-2 rounded-xl bg-[#f3f2ee] px-5 py-3 text-sm font-semibold text-[#0b0d10] transition-colors hover:bg-[#4db6ac]"
+                    href={PROFILE.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-xl bg-[#17594a] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#12483c]"
                   >
-                    <Send className="h-4 w-4" />
-                    Send Email
+                    <MessageCircle className="h-4 w-4" />
+                    Message on WhatsApp
                   </a>
 
                   <button
                     type="button"
                     onClick={() => copyText(PROFILE.email, "email")}
-                    className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-[#0b0d10] px-5 py-3 text-sm font-semibold text-[#f3f2ee] transition-colors hover:border-[#4db6ac]/50"
+                    className="inline-flex items-center gap-2 rounded-xl border border-[#141619]/15 bg-[#f4f1ea] px-5 py-3 text-sm font-semibold text-[#141619] transition-colors hover:border-[#17594a]"
                   >
                     {copied === "email" ? (
                       <>
-                        <Check className="h-4 w-4 text-[#4db6ac]" />
-                        <span className="text-[#4db6ac]">Copied Email</span>
+                        <Check className="h-4 w-4 text-[#17594a]" />
+                        <span className="text-[#17594a]">Copied Email</span>
                       </>
                     ) : (
                       <>
-                        <Copy className="h-4 w-4 text-[#4db6ac]" />
+                        <Copy className="h-4 w-4 text-[#17594a]" />
                         <span>Copy Email</span>
                       </>
                     )}
@@ -214,7 +219,7 @@ export default function ContactAndFooter() {
                   <a
                     href={PROFILE.resumeUrl}
                     download="Mohammed-Nabeel-T-Resume.pdf"
-                    className="inline-flex items-center gap-2 rounded-xl border border-[#4db6ac]/35 bg-[#4db6ac]/12 px-5 py-3 text-sm font-semibold text-[#4db6ac] transition-colors hover:bg-[#4db6ac]/20"
+                    className="inline-flex items-center gap-2 rounded-xl border border-[#17594a]/30 bg-[#17594a]/10 px-5 py-3 text-sm font-semibold text-[#17594a] transition-colors hover:bg-[#17594a] hover:text-white"
                   >
                     <FileDown className="h-4 w-4" />
                     Resume PDF
@@ -222,13 +227,13 @@ export default function ContactAndFooter() {
                 </div>
               </div>
 
-              <div className="space-y-3 lg:col-span-5">
-                <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/[0.08] bg-[#0b0d10] p-4">
+              <div className="min-w-0 space-y-3 lg:col-span-5">
+                <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#141619]/10 bg-[#faf8f4] p-4">
                   <div className="flex min-w-0 items-center gap-3">
-                    <Mail className="h-4 w-4 shrink-0 text-[#4db6ac]" />
+                    <Mail className="h-4 w-4 shrink-0 text-[#17594a]" />
                     <a
                       href={`mailto:${PROFILE.email}`}
-                      className="truncate font-mono text-xs text-[#f3f2ee] hover:text-[#4db6ac] sm:text-sm"
+                      className="truncate font-mono text-xs text-[#141619] hover:text-[#17594a] sm:text-sm"
                     >
                       {PROFILE.email}
                     </a>
@@ -237,22 +242,22 @@ export default function ContactAndFooter() {
                     type="button"
                     aria-label="Copy email"
                     onClick={() => copyText(PROFILE.email, "email-row")}
-                    className="shrink-0 rounded-lg border border-white/10 p-2 text-[#98a0ac] hover:text-white"
+                    className="shrink-0 rounded-lg border border-[#141619]/12 bg-white p-2 text-[#5a6270] hover:text-[#141619]"
                   >
                     {copied === "email-row" ? (
-                      <Check className="h-4 w-4 text-[#4db6ac]" />
+                      <Check className="h-4 w-4 text-[#17594a]" />
                     ) : (
                       <Copy className="h-4 w-4" />
                     )}
                   </button>
                 </div>
 
-                <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/[0.08] bg-[#0b0d10] p-4">
+                <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#141619]/10 bg-[#faf8f4] p-4">
                   <div className="flex min-w-0 items-center gap-3">
-                    <Phone className="h-4 w-4 shrink-0 text-[#d6b284]" />
+                    <Phone className="h-4 w-4 shrink-0 text-[#b85d3b]" />
                     <a
                       href={`tel:${PROFILE.phone}`}
-                      className="font-mono text-xs text-[#f3f2ee] hover:text-[#d6b284] sm:text-sm"
+                      className="font-mono text-xs text-[#141619] hover:text-[#b85d3b] sm:text-sm"
                     >
                       {PROFILE.phoneDisplay}
                     </a>
@@ -261,10 +266,10 @@ export default function ContactAndFooter() {
                     type="button"
                     aria-label="Copy phone"
                     onClick={() => copyText(PROFILE.phone, "phone-row")}
-                    className="shrink-0 rounded-lg border border-white/10 p-2 text-[#98a0ac] hover:text-white"
+                    className="shrink-0 rounded-lg border border-[#141619]/12 bg-white p-2 text-[#5a6270] hover:text-[#141619]"
                   >
                     {copied === "phone-row" ? (
-                      <Check className="h-4 w-4 text-[#4db6ac]" />
+                      <Check className="h-4 w-4 text-[#17594a]" />
                     ) : (
                       <Copy className="h-4 w-4" />
                     )}
@@ -276,16 +281,16 @@ export default function ContactAndFooter() {
                     href={PROFILE.socials.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2 rounded-xl border border-white/[0.08] bg-[#0b0d10] py-3 text-xs font-semibold text-[#d5d7dc] hover:border-[#4db6ac]/40 hover:text-white"
+                    className="flex items-center justify-center gap-1.5 rounded-xl border border-[#141619]/10 bg-[#faf8f4] py-3 text-xs font-semibold text-[#141619] hover:border-[#17594a]"
                   >
-                    <Github className="h-4 w-4" />
+                    <AnimatedGitHubIcon className="h-4 w-4" />
                     GitHub
                   </a>
                   <a
                     href={PROFILE.socials.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2 rounded-xl border border-white/[0.08] bg-[#0b0d10] py-3 text-xs font-semibold text-[#d5d7dc] hover:border-[#4db6ac]/40 hover:text-white"
+                    className="flex items-center justify-center gap-1.5 rounded-xl border border-[#141619]/10 bg-[#faf8f4] py-3 text-xs font-semibold text-[#141619] hover:border-[#17594a]"
                   >
                     <Linkedin className="h-4 w-4" />
                     LinkedIn
@@ -294,7 +299,7 @@ export default function ContactAndFooter() {
                     href={PROFILE.socials.leetcode}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2 rounded-xl border border-white/[0.08] bg-[#0b0d10] py-3 text-xs font-semibold text-[#d5d7dc] hover:border-[#d6b284]/40 hover:text-white"
+                    className="flex items-center justify-center gap-1.5 rounded-xl border border-[#141619]/10 bg-[#faf8f4] py-3 text-xs font-semibold text-[#141619] hover:border-[#b85d3b]"
                   >
                     <Code2 className="h-4 w-4" />
                     LeetCode
@@ -306,8 +311,8 @@ export default function ContactAndFooter() {
         </div>
       </section>
 
-      <footer className="border-t border-white/[0.06] pb-28 pt-8">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 text-xs text-[#98a0ac] sm:flex-row sm:px-6">
+      <footer className="border-t border-[#141619]/8 pb-28 pt-8">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 text-xs text-[#5a6270] sm:flex-row sm:px-6">
           <p>
             &copy; {new Date().getFullYear()} {PROFILE.name}. Built with React,
             Vite &amp; Tailwind CSS.

@@ -1,15 +1,15 @@
 export default function SectionHeader({ eyebrow, title, subtitle }) {
   return (
-    <div className="mb-10 max-w-2xl">
-      <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#12151b] px-3 py-1 font-mono text-[11px] tracking-wider text-[#4db6ac] uppercase">
-        <span className="h-1.5 w-1.5 rounded-full bg-[#4db6ac]" />
+    <div className="mb-8 max-w-2xl sm:mb-10">
+      <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#141619]/12 bg-white px-3 py-1 font-mono text-[11px] tracking-wider text-[#17594a] uppercase shadow-xs">
+        <span className="h-1.5 w-1.5 rounded-full bg-[#17594a]" />
         {eyebrow}
       </div>
-      <h2 className="font-display text-3xl font-bold tracking-tight text-[#f3f2ee] sm:text-4xl">
+      <h2 className="font-display text-2xl font-bold tracking-tight text-[#141619] sm:text-4xl">
         {title}
       </h2>
       {subtitle && (
-        <p className="mt-3 text-base leading-relaxed text-[#98a0ac]">
+        <p className="mt-2.5 text-sm leading-relaxed text-[#5a6270] sm:text-base">
           {subtitle}
         </p>
       )}

@@ -6,11 +6,11 @@
   }
 
   .text-animation-title {
-    @apply m-0 pointer-events-none transform-3d [grid-area:title];
+    @apply m-0 max-w-full pointer-events-none transform-3d [grid-area:title];
   }
 
   .text-animation-unit {
-    @apply inline-block whitespace-pre backface-hidden origin-[50%_55%] [will-change:transform,opacity,filter];
+    @apply inline-block max-w-full whitespace-normal sm:whitespace-pre backface-hidden origin-[50%_55%] [will-change:transform,opacity,filter];
   }
 
   .text-animation-unit.line {
